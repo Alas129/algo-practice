@@ -1,0 +1,46 @@
+export const meta = {
+  title: 'Two Sum',
+  number: 1,
+  difficulty: 'Easy',
+  topics: ['Array', 'Hash Map'],
+  status: 'solved',
+  leetcodeUrl: 'https://leetcode.com/problems/two-sum/',
+  date: '2025-12-01',
+};
+
+## Approach
+
+Use a hash map to store each number's complement as we iterate. For each element, check if its complement (target - current) already exists in the map. If so, return both indices. This gives us O(n) time instead of the brute-force O(n²).
+
+## Python Solution
+
+```python
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        seen = {}
+        for i, num in enumerate(nums):
+            complement = target - num
+            if complement in seen:
+                return [seen[complement], i]
+            seen[num] = i
+        return []
+```
+
+## C++ Solution
+
+```cpp
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> seen;
+        for (int i = 0; i < nums.size(); i++) {
+            int complement = target - nums[i];
+            if (seen.count(complement)) {
+                return {seen[complement], i};
+            }
+            seen[nums[i]] = i;
+        }
+        return {};
+    }
+};
+```

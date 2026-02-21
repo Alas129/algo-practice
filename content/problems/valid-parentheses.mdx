@@ -1,0 +1,53 @@
+export const meta = {
+  title: 'Valid Parentheses',
+  number: 20,
+  difficulty: 'Easy',
+  topics: ['Stack', 'String'],
+  status: 'solved',
+  leetcodeUrl: 'https://leetcode.com/problems/valid-parentheses/',
+  date: '2025-12-03',
+};
+
+## Approach
+
+Use a stack to track opening brackets. When we encounter a closing bracket, check if it matches the most recent opening bracket on the stack. If the stack is empty at the end, the string is valid.
+
+## Python Solution
+
+```python
+class Solution:
+    def isValid(self, s: str) -> bool:
+        stack = []
+        pairs = {')': '(', '}': '{', ']': '['}
+        for char in s:
+            if char in pairs:
+                if not stack or stack[-1] != pairs[char]:
+                    return False
+                stack.pop()
+            else:
+                stack.append(char)
+        return len(stack) == 0
+```
+
+## C++ Solution
+
+```cpp
+class Solution {
+public:
+    bool isValid(string s) {
+        stack<char> st;
+        unordered_map<char, char> pairs = {
+            {')', '('}, {'}', '{'}, {']', '['}
+        };
+        for (char c : s) {
+            if (pairs.count(c)) {
+                if (st.empty() || st.top() != pairs[c]) return false;
+                st.pop();
+            } else {
+                st.push(c);
+            }
+        }
+        return st.empty();
+    }
+};
+```
